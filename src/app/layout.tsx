@@ -31,6 +31,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: SITE.title, template: `%s | ${SITE.name}` },
   description: SITE.description,
+  referrer: "strict-origin-when-cross-origin",
+  formatDetection: { telephone: false },
   keywords: ["rotalink", "kamu misafirhanesi", "polisevi", "öğretmenevi", "orduevi", "seyahat rehberi"],
   itunes: { appId: "6764678799" },
   icons: {

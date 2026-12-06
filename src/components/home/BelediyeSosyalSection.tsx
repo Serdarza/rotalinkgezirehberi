@@ -6,8 +6,8 @@ import {
 import type { SosyalTesis } from "@/types";
 
 /** Statik HTML'i şişirmemek için il başına taşınan kayıt sayısı. */
-const PREVIEW_PER_CITY = 6;
-const SUMMARY_MAX_LENGTH = 220;
+const PREVIEW_PER_CITY = 3;
+const SUMMARY_MAX_LENGTH = 160;
 
 const DEFAULT_CITY = "Ankara";
 

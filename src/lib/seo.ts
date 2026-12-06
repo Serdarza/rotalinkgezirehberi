@@ -188,11 +188,13 @@ export function lodgingJsonLd({
   adres,
   latitude,
   longitude,
+  telephone,
 }: {
   name: string;
   path: string;
   il: string;
   description: string;
+  telephone?: string;
   adres?: string;
   latitude?: number;
   longitude?: number;
@@ -208,6 +210,7 @@ export function lodgingJsonLd({
     name,
     url: absoluteUrl(path),
     description,
+    ...(telephone ? { telephone } : {}),
     address: {
       "@type": "PostalAddress",
       ...(adres ? { streetAddress: adres } : {}),

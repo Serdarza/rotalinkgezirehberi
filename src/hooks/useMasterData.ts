@@ -19,7 +19,7 @@ const EMPTY: MasterSnapshot = {
 };
 
 /** GitHub master DB — hazır olunca snapshot döner. */
-export function useMasterData() {
+export function useMasterData(enabled = true) {
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
@@ -28,9 +28,13 @@ export function useMasterData() {
       if (!cancelled) setTick((n) => n + 1);
     };
 
-    void ensureMasterDataLoaded().then(bump);
-    return subscribeMasterData(bump);
-  }, []);
+    if (enabled) void ensureMasterDataLoaded().then(bump);
+    const unsubscribe = subscribeMasterData(bump);
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
+  }, [enabled]);
 
   void tick;
   const ready = isMasterDataReady();

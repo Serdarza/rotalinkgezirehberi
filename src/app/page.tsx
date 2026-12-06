@@ -32,7 +32,7 @@ export const metadata = buildMetadata({
 });
 
 export default async function HomePage() {
-  const [stats, featured, { cities, tesis, sosyal }, campaigns] =
+  const [stats, featured, { cities, sosyal }, campaigns] =
     await Promise.all([
       getSiteStats(),
       getFeaturedFacilities(8),
@@ -51,25 +51,11 @@ export default async function HomePage() {
     <>
       <HeroSection
         cities={cities}
-        facilities={tesis.map(({ isim, il }) => ({ isim, il }))}
+        facilities={[]}
         stats={stats}
       />
       <WeatherWidget />
-      <NearbyFacilities
-        facilities={tesis
-          .filter(
-            (t) =>
-              typeof t.latitude === "number" &&
-              typeof t.longitude === "number"
-          )
-          .map(({ isim, tip, il, latitude, longitude }) => ({
-            isim,
-            tip,
-            il,
-            latitude,
-            longitude,
-          }))}
-      />
+      <NearbyFacilities facilities={[]} />
       <PopularCitiesSection />
       <HubLinksSection />
       <FeaturedFacilitiesSection facilities={featured} />

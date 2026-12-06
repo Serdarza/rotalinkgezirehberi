@@ -44,6 +44,16 @@ function clip(text: string, max: number) {
   return t.length <= max ? t : `${t.slice(0, max - 1).trimEnd()}…`;
 }
 
+function distanceKm(aLat: number, aLon: number, bLat: number, bLon: number) {
+  const R = 6371;
+  const dLat = ((bLat - aLat) * Math.PI) / 180;
+  const dLon = ((bLon - aLon) * Math.PI) / 180;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((aLat * Math.PI) / 180) * Math.cos((bLat * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
 function titleFor(isim: string, il: string) {
   const hasCity = isim.toLocaleLowerCase("tr").includes(il.toLocaleLowerCase("tr"));
   return hasCity
@@ -98,6 +108,25 @@ export default async function FacilityPage({ params }: Props) {
     Number.isFinite(f.latitude) &&
     Number.isFinite(f.longitude);
 
+  const nearby = hasGeo
+    ? index
+        .filter(
+          (e) =>
+            e.path !== entry.path &&
+            typeof e.facility.latitude === "number" &&
+            typeof e.facility.longitude === "number" &&
+            Number.isFinite(e.facility.latitude) &&
+            Number.isFinite(e.facility.longitude)
+        )
+        .map((e) => ({
+          e,
+          km: distanceKm(f.latitude!, f.longitude!, e.facility.latitude!, e.facility.longitude!),
+        }))
+        .filter((x) => x.km > 0.05 && x.km <= 60)
+        .sort((a, b) => a.km - b.km)
+        .slice(0, 6)
+    : [];
+
   const intro =
     `${f.isim}, ${f.il} ilinde yer alan bir ${typeLower}. ` +
     (adres ? `Rotalink kaydındaki adresi: ${adres}. ` : "") +
@@ -129,6 +158,7 @@ export default async function FacilityPage({ params }: Props) {
             path: entry.path,
             il: f.il,
             description: clip(intro, 300),
+            telephone: asText(f.telefon) || undefined,
             adres,
             latitude: f.latitude,
             longitude: f.longitude,
@@ -235,6 +265,32 @@ export default async function FacilityPage({ params }: Props) {
                 </Link>
               )}
             </p>
+          </section>
+        )}
+
+        {nearby.length > 0 && (
+          <section className="mt-10" aria-labelledby="yakin">
+            <SeoSectionTitle id="yakin">{f.isim} yakınındaki kamu tesisleri</SeoSectionTitle>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {nearby.map(({ e, km }) => (
+                <li key={e.path}>
+                  <Link
+                    href={e.path}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm hover:border-[#0F62FE]/50 hover:bg-sky-50/50 dark:border-slate-800 dark:hover:bg-slate-900"
+                  >
+                    <span>
+                      <span className="block font-semibold text-slate-800 dark:text-slate-100">{e.facility.isim}</span>
+                      <span className="text-xs text-slate-500">
+                        {displayFacilityType(e.facility.tip)} · {e.facility.il}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-xs font-semibold tabular-nums text-slate-500">
+                      {km < 10 ? km.toFixed(1).replace(".", ",") : Math.round(km)} km
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

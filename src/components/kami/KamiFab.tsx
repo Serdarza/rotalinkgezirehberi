@@ -83,9 +83,9 @@ function playNotificationSound() {
 }
 
 export function KamiFab({ cities: buildCities }: Props) {
-  const master = useMasterData();
-  const cities = master.ready && master.cities.length ? master.cities : buildCities;
   const [open, setOpen] = useState(false);
+  const master = useMasterData(open);
+  const cities = master.ready && master.cities.length ? master.cities : buildCities;
   const [bubble, setBubble] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME]);
   const [input, setInput] = useState("");

@@ -191,10 +191,10 @@ export function HeroSection({
             🇹🇷 Türkiye&apos;nin Kamu Seyahat Platformu
           </p>
           <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Kamu Seyahatinin En Akıllı Yolu
+            Kamu Misafirhanesi, Öğretmenevi, Polisevi ve Orduevi Rehberi
           </h1>
           <p className="mb-10 text-lg text-slate-200 sm:text-xl">
-            Kamu misafirhaneleri, polisevleri, öğretmenevleri, orduevleri ve yüzlerce kamu sosyal tesisini tek platformda keşfedin.
+            Kamu seyahatinin en akıllı yolu: 81 ilde kamu misafirhaneleri, polisevleri, öğretmenevleri, orduevleri ve belediye sosyal tesislerini adres, konum ve iletişim bilgileriyle tek platformda keşfedin.
           </p>
 
           <form
